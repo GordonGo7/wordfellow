@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordfellow</title>
+<meta name="description" content="Wordfellow ist die iPhone-App für natürliches britisches Englisch: Idioms, Phrasal Verbs, Small Talk und die Fachsprache deiner Branche.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" alt="">Wordfellow</a>
+    <nav aria-label="Seiten">
+      <a href="support.html">Support</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1 lang="en">Beyond the Standard.</h1>
+      <p class="lede">Die iPhone-App für natürliches britisches Englisch: Idioms, Phrasal Verbs, Small Talk und die Fachsprache deiner Branche. Für alle, die schon sehr gut Englisch sprechen. Demnächst im App Store.</p>
+      <div class="stage">
+        <div class="deck">
+          <div class="card" id="card" aria-live="polite">
+            <div class="bars" aria-hidden="true"><i></i><i></i></div>
+            <p><span class="sr">Statt </span><s class="was" lang="en">I'm tired</s></p>
+            <p class="now" lang="en">I'm done in.</p>
+            <p class="de">Ich bin fix und fertig.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="after wrap">
+    <button class="next" id="next" type="button">Nächste Wendung</button>
+  </div>
+
+  <section class="facts wrap" aria-label="Was in der App steckt">
+    <div>
+      <h2>Über 5.400 Wendungen</h2>
+      <p>Idioms, Phrasal Verbs, Slang und Höflichkeitscodes, jeweils mit deutscher Bedeutung, Erklärung und britischem Beispielsatz.</p>
+    </div>
+    <div>
+      <h2>Sieben Branchen</h2>
+      <p>Die Fachsprache aus Real Estate, Banking, Hotel, Industrie, IT, Recht und Medizin. Du wählst, was zu deinem Beruf passt.</p>
+    </div>
+    <div>
+      <h2>Im richtigen Moment wiederholt</h2>
+      <p>Ein moderner Lernalgorithmus fragt jede Karte ab, kurz bevor du sie vergessen würdest. Ohne Konto, ohne Werbung, ohne Datensammlung.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Gordon Gorski</p>
+    <nav aria-label="Rechtliches und Hilfe">
+      <a href="support.html">Support</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="support.html#impressum">Impressum</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  // Beispiele aus dem Wordfellow-Deck: Standardsatz, britische Wendung, deutsche Bedeutung.
+  const phrases = [
+    ["I'm tired", "I'm done in.", "Ich bin fix und fertig."],
+    ["It's raining", "It's chucking it down.", "Es schüttet wie aus Eimern."],
+    ["I don't like it", "It's not really my thing.", "Das ist nicht so mein Ding."],
+    ["Thank you", "Much appreciated.", "Vielen Dank, sehr nett."],
+    ["No", "I'd rather not.", "Lieber nicht."],
+    ["Sorry", "That's on me.", "Das geht auf meine Kappe."],
+    ["It's cold", "It's Baltic out here.", "Hier draußen ist es eiskalt."],
+    ["Hello", "Y'alright?", "Na, alles klar?"]
+  ];
+  const card = document.getElementById("card");
+  const was = card.querySelector(".was");
+  const now = card.querySelector(".now");
+  const de = card.querySelector(".de");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let index = 0;
+  const show = (n) => {
+    const [standard, british, german] = phrases[n];
+    was.textContent = standard;
+    now.textContent = british;
+    de.textContent = german;
+  };
+  document.getElementById("next").addEventListener("click", () => {
+    index = (index + 1) % phrases.length;
+    if (still.matches) { show(index); return; }
+    card.classList.add("turn");
+    setTimeout(() => { show(index); card.classList.remove("turn"); }, 180);
+  });
+}
+</script>
+</body>
+</html>

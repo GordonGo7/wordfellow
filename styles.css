@@ -1,0 +1,104 @@
+/* VOICE   freundlich und klar, mit einem Augenzwinkern – wie die App
+   IDEA    die Lernkarte aus dem App-Symbol: der Standardsatz durchgestrichen, die britische Wendung darüber
+   PICTURE die große, leicht schräge Karte auf dem Indigo-Band, mit roter und dunkelblauer Leiste
+   COLOUR  Indigo-Band, Weiß, britisches Rot als einziger Akzent; TYPE: Englisch in Caslon, Deutsch in Cabin
+   LAYOUT  Navigation, Band mit Titel, Karte ragt ins Weiße, drei kurze Absätze, Fußzeile wieder Indigo */
+
+@font-face{font-family:"Caslon";src:url(fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Caslon";src:url(fonts/libre-caslon-text-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Cabin";src:url(fonts/cabin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cabin";src:url(fonts/cabin-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Cabin";src:url(fonts/cabin-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --band:light-dark(#2b2884,#1c1a58);
+  --band-ink:#f5f4ff;
+  --band-soft:light-dark(#cfccf6,#bcb8ef);
+  --bg:light-dark(#ffffff,#121128);
+  --ink:light-dark(#1d1b44,#ecebfb);
+  --muted:light-dark(#57547c,#b6b4d8);
+  --line:light-dark(#e3e1f3,#2d2b55);
+  --link:light-dark(#4a35b8,#bfb3ff);
+  --red:#c8102e;
+  --navy:#012169;
+  --card-ink:#4334b4;
+  --serif:"Caslon",Georgia,"Times New Roman",serif;
+  --sans:"Cabin",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--link);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(5vw,20px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Kopfzeile */
+.top{background:var(--band);color:var(--band-ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-block:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700;font-size:20px;min-height:44px}
+.brand img{width:34px;height:34px;border-radius:8px}
+.top nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+.top nav a{display:inline-block;padding:10px 0;color:var(--band-ink);text-decoration:none;font-weight:600}
+.top nav a:hover,.top nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.4em}
+
+/* Startseite: Band mit Titel und Karte */
+.hero{background:var(--band);color:var(--band-ink);padding-top:clamp(28px,6vw,64px);text-align:center}
+.hero h1{margin:0;font:400 clamp(40px,6.4vw,58px)/1.05 var(--serif);text-wrap:balance}
+.hero .lede{max-width:36em;margin:16px auto 0;color:var(--band-soft);font-size:19px;line-height:1.55}
+.stage{display:grid;justify-items:center;padding-top:clamp(32px,6vw,56px);margin-bottom:-132px;perspective:1400px}
+.deck{position:relative;width:min(100%,620px)}
+.deck::before{content:"";position:absolute;inset:16px -14px -14px 18px;border-radius:30px;background:#e7e3ff;transform:rotate(3deg)}
+.card{position:relative;text-align:left;background:#fff;color:var(--card-ink);border-radius:30px;padding:30px clamp(22px,5vw,44px) 34px;transform:rotate(-3deg);box-shadow:0 30px 60px -24px rgba(12,9,70,.6);transition:transform .18s ease-in,opacity .18s ease-in}
+.card.turn{transform:rotate(-3deg) rotateX(80deg);opacity:.2}
+.bars{display:flex;gap:10px;margin-bottom:24px}
+.bars i{display:block;height:10px;border-radius:6px;background:var(--red);width:92px}
+.bars i+i{background:var(--navy);width:54px}
+.was{display:inline-block;margin:0;font:italic 400 23px/1.3 var(--serif);color:#77739f;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.now{margin:6px 0 12px;font:400 clamp(34px,5.6vw,52px)/1.08 var(--serif);color:var(--card-ink);text-wrap:balance}
+.de{margin:0;font-size:18px;line-height:1.4;color:#6c68a3}
+.after{padding-top:160px;text-align:center}
+.next{min-height:44px;padding:10px 22px;border:2px solid var(--card-ink);border-radius:999px;background:transparent;color:var(--link);font:600 17px var(--sans);cursor:pointer}
+.next:hover{background:light-dark(#f1efff,#221f52)}
+
+/* Drei kurze Absätze */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;padding-block:clamp(40px,6vw,72px)}
+.facts h2{margin:0 0 6px;font-size:21px;line-height:1.3}
+.facts p{margin:0;color:var(--muted)}
+
+/* Unterseiten */
+.doc{max-width:44em;padding-block:clamp(32px,6vw,64px)}
+.doc h1{margin:0 0 8px;font-size:clamp(32px,5vw,40px);line-height:1.1;text-wrap:balance}
+.doc h2{margin:36px 0 6px;font-size:21px;line-height:1.3}
+.doc p{margin:0 0 12px}
+.doc .meta{color:var(--muted)}
+.doc address{font-style:normal}
+.faq h2{margin-top:28px}
+.en{font-family:var(--serif);font-size:1.06em}
+
+/* Fußzeile */
+.foot{background:var(--band);color:var(--band-soft);font-size:15px}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-block:22px}
+.foot p{margin:0}
+.foot nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+.foot a{display:inline-block;padding:10px 0;color:var(--band-ink)}
+
+@media (max-width:760px){
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .stage{margin-bottom:-110px}
+  .after{padding-top:138px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .hero .lede{font-size:17px}
+  .card{transform:rotate(-2deg);border-radius:24px}
+  .card.turn{transform:rotate(-2deg) rotateX(80deg)}
+  .deck::before{border-radius:24px;inset:12px -8px -10px 12px}
+  .was{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .card{transition:none}
+}
